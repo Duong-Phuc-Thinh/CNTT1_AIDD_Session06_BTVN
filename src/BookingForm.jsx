@@ -2,9 +2,9 @@ import {useEffect, useState} from 'react';
 
 const empty = {roomId: '1', owner: 'Nam', title: '', date: '2026-12-16', startTime: '09:00', endTime: '10:00'};
 
-export default function BookingForm() {
+export default function BookingForm({roomId, initialDate}) {
   const [rooms, setRooms] = useState([]);
-  const [form, setForm] = useState(empty);
+  const [form, setForm] = useState({...empty,roomId,date:initialDate});
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function BookingForm() {
       <label>Từ <input type="time" {...field('startTime')} /></label>
       <label>Đến <input type="time" {...field('endTime')} /></label>
       <button>Đặt phòng</button>
-      <p>{message}</p>
+      <p role="status">{message}</p>
     </form>
   );
 }

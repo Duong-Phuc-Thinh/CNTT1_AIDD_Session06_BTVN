@@ -19,3 +19,7 @@ if (db.prepare('SELECT COUNT(*) AS total FROM rooms').get().total === 0) {
   addBooking.run(3, 'Nam', 'Demo cho khách', '2026-12-15', '14:00', '15:30');
   addBooking.run(2, 'Hà', 'Phỏng vấn', '2026-12-14', '13:30', '14:30');
 }
+
+if (!db.prepare('PRAGMA table_info(bookings)').all().some(c => c.name === 'cancelled')) {
+  db.exec('ALTER TABLE bookings ADD COLUMN cancelled INTEGER NOT NULL DEFAULT 0');
+}
